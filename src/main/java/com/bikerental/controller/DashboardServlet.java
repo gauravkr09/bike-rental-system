@@ -1,0 +1,6 @@
+package com.bikerental.controller;
+import com.bikerental.dao.*;import javax.servlet.*;import javax.servlet.annotation.WebServlet;import javax.servlet.http.*;import java.io.IOException;
+@WebServlet(urlPatterns={"/admin/dashboard","/customer/dashboard","/customer/browse"})
+public class DashboardServlet extends HttpServlet{
+ protected void doGet(HttpServletRequest r,HttpServletResponse s)throws ServletException,IOException{try{String p=r.getServletPath();if(p.equals("/admin/dashboard")){BikeDAO b=new BikeDAO();BookingDAO k=new BookingDAO();r.setAttribute("bikeCount",b.count());r.setAttribute("customerCount",new UserDAO().count());r.setAttribute("bookingCount",k.count());r.setAttribute("pendingCount",k.countStatus("PENDING"));r.setAttribute("confirmedCount",k.countStatus("CONFIRMED"));r.setAttribute("completedCount",k.countStatus("COMPLETED"));r.setAttribute("cancelledCount",k.countStatus("CANCELLED"));r.getRequestDispatcher("/admin/dashboard.jsp").forward(r,s);}else{r.setAttribute("bikes",new BikeDAO().findAvailable());r.setAttribute("bookings",new BookingDAO().byUser((Integer)r.getSession().getAttribute("userId")));r.getRequestDispatcher(p.equals("/customer/browse")?"/customer/browse.jsp":"/customer/dashboard.jsp").forward(r,s);}}catch(Exception e){throw new ServletException(e);}}
+}

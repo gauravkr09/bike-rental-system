@@ -1,0 +1,19 @@
+target/
+*.class
+GenerateHash.java
+GenerateHash.class
+
+# Local database credentials
+src/main/resources/db.properties
+**/db.properties
+
+# IDE files
+.idea/
+.vscode/
+.settings/
+.project
+.classpath
+
+# OS files
+.DS_Store
+Thumbs.db

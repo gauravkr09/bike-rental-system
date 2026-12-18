@@ -1,0 +1,3 @@
+package com.bikerental.controller;
+import com.bikerental.dao.UserDAO;import javax.servlet.*;import javax.servlet.annotation.WebServlet;import javax.servlet.http.*;import java.io.IOException;
+@WebServlet("/admin/customers") public class CustomerServlet extends HttpServlet{protected void doGet(HttpServletRequest r,HttpServletResponse s)throws ServletException,IOException{try{r.setAttribute("customers",new UserDAO().findAll());r.getRequestDispatcher("/admin/customers.jsp").forward(r,s);}catch(Exception e){throw new ServletException(e);}}}
